@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from pydantic import BaseModel
 
 app = FastAPI()
 
@@ -28,6 +29,13 @@ notes = [
         "learned": False
     }
 ]
+
+class Note(BaseModel):
+    term: str
+    definition: str
+    js_equivalent: str | None = None
+    tags: list[str] = []
+    learned: bool = False
 
 # Main endpoint, this is the root of the API
 # Returns a welcome message and API version
@@ -66,3 +74,28 @@ def get_term(term_id: int):
         if note['id'] == term_id:
             return note
     return {"error": "Term not found"}
+
+
+# @app.post("/terms") is a decorator that tells FastAPI to call the function below when the /terms endpoint is accessed with a POST request
+# status_code=201 - Returns a 201 Created status code when the term is successfully created
+# note: dict - Request body containing the term data
+# len(notes) - get the length of the notes list
+# .update() - Updates the dictionary with the key-value pairs from another dictionary
+@app.post("/terms", status_code=201)
+def create_term(note: dict):
+    new_note = { "id": len(notes) + 1}
+    new_note.update(note)
+    notes.append(new_note)
+    return notes
+
+
+# Create a new note using Pydantic model
+# note: Note - Request body containing the note data (automatically validated by Pydantic)
+# status_code=201 - Returns a 201 Created status code when the note is successfully created
+# .model_dump() - converts Pydantic model to dict
+@app.post("/note", status_code=201)
+def create_note(note: Note):
+    new_note = { "id": len(notes) + 1}
+    new_note.update(note.model_dump()) 
+    notes.append(new_note)
+    return notes

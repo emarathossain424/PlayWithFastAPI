@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Learning Notebook API",
+    "description": "All endpoints from learning-notebook-api/main.py. Start the server with: uv run fastapi dev main.py",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" }
+  ],
+  "item": [
+    {
+      "name": "Root - Welcome message",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/", "host": ["{{baseUrl}}"], "path": [""] },
+        "description": "Returns a welcome message and the API version."
+      }
+    },
+    {
+      "name": "Get all terms",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/terms", "host": ["{{baseUrl}}"], "path": ["terms"] },
+        "description": "Returns all terms."
+      }
+    },
+    {
+      "name": "Get terms - filter by tag",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/terms?tag=python",
+          "host": ["{{baseUrl}}"],
+          "path": ["terms"],
+          "query": [ { "key": "tag", "value": "python", "description": "Only terms that have this tag" } ]
+        }
+      }
+    },
+    {
+      "name": "Get terms - search by name",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/terms?q=var",
+          "host": ["{{baseUrl}}"],
+          "path": ["terms"],
+          "query": [ { "key": "q", "value": "var", "description": "Text to find in the term name (not case sensitive)" } ]
+        }
+      }
+    },
+    {
+      "name": "Get terms - tag and search",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/terms?tag=basics&q=func",
+          "host": ["{{baseUrl}}"],
+          "path": ["terms"],
+          "query": [
+            { "key": "tag", "value": "basics" },
+            { "key": "q", "value": "func" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get one term by ID",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/terms/1", "host": ["{{baseUrl}}"], "path": ["terms", "1"] },
+        "description": "Returns one term. If the ID does not exist, returns {\"error\": \"Term not found\"}."
+      }
+    },
+    {
+      "name": "Create a term",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"term\": \"Dictionary\",\n  \"definition\": \"A collection of key-value pairs\",\n  \"js_equivalent\": \"let obj = { a: 1 };\",\n  \"tags\": [\"python\", \"dictionary\", \"basics\"],\n  \"learned\": false\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/terms", "host": ["{{baseUrl}}"], "path": ["terms"] },
+        "description": "Adds a new term. Returns status 201 and the full list of terms."
+      }
+    }
+  ]
+}
