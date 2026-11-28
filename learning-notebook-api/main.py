@@ -57,6 +57,9 @@ def get_terms(tag: str | None = None, q: str | None = None):
         result.append(note)
     return result
 
+
+# @app.get("/terms/{term_id}") is a decorator that tells FastAPI to call the function below when the /terms/{term_id} endpoint is accessed
+# term_id: int - Path parameter for the term ID
 @app.get("/terms/{term_id}")
 def get_term(term_id: int):
     for note in notes:
